@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fotowerder — Immobilien- & Architekturfotografie | Daniel Werder</title>
+  <meta name="description" content="Fotowerder GmbH – professionelle Immobilien-, Architektur- und Portraitfotografie aus Untersiggenthal. Fotodokumentation, Drohnen-Videos, virtuelles Möblieren und Renovieren in der Region Baden & Schweiz." />
+  <meta name="theme-color" content="#0c0b0a" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_CH" />
+  <meta property="og:title" content="Fotowerder — Immobilien- & Architekturfotografie" />
+  <meta property="og:description" content="Räume, die verkaufen. Professionelle Immobilien-, Architektur- und Portraitfotografie aus Untersiggenthal." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+/* ============================================================
+   Fotowerder — Design System
+   Editorial / cinematic real-estate photography
+   ============================================================ */
+:root {
+  --bg:        #0c0b0a;
+  --bg-soft:   #141210;
+  --surface:   #1b1815;
+  --line:      rgba(255,255,255,.10);
+  --text:      #f3efe9;
+  --muted:     #a8a097;
+  --gold:      #c8a96a;
+  --gold-soft: #e0c894;
+
+  --maxw: 1200px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+
+  --f-display: "Fraunces", Georgia, serif;
+  --f-body:    "Inter", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+.container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 24px; }
+
+/* ---------- Accessibility helpers ---------- */
+.skip-link {
+  position: fixed; left: 16px; top: -60px; z-index: 200;
+  background: var(--gold); color: #1a1408; padding: 10px 16px;
+  border-radius: 8px; font-weight: 500; transition: top .2s var(--ease);
+}
+.skip-link:focus { top: 16px; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120;
+  background: transparent; pointer-events: none;
+}
+.scroll-progress span {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  transition: background .4s var(--ease), backdrop-filter .4s var(--ease), border-color .4s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.nav.is-scrolled {
+  background: rgba(12,11,10,.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: var(--line);
+}
+.nav__inner {
+  max-width: var(--maxw); margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; transition: padding .4s var(--ease);
+}
+.nav.is-scrolled .nav__inner { padding: 13px 24px; }
+
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--f-display); font-size: 1.25rem; letter-spacing: .01em; }
+.brand__mark {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border: 1px solid var(--gold); color: var(--gold); border-radius: 50%;
+  font-size: .95rem; font-weight: 500;
+}
+.brand__name { font-weight: 400; }
+
+.nav__links { display: flex; align-items: center; gap: 34px; }
+.nav__links a { font-size: .9rem; color: var(--muted); letter-spacing: .02em; position: relative; transition: color .25s var(--ease); }
+.nav__links a:not(.nav__cta)::after {
+  content: ""; position: absolute; left: 0; bottom: -6px; height: 1px; width: 0;
+  background: var(--gold); transition: width .3s var(--ease);
+}
+.nav__links a:hover { color: var(--text); }
+.nav__links a:not(.nav__cta):hover::after { width: 100%; }
+.nav__cta {
+  color: var(--text) !important; border: 1px solid var(--line);
+  padding: 9px 20px; border-radius: 100px; transition: all .25s var(--ease);
+}
+.nav__cta:hover { background: var(--gold); color: #1a1408 !important; border-color: var(--gold); }
+
+.nav__burger { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 8px; }
+.nav__burger span { width: 24px; height: 2px; background: var(--text); transition: transform .3s var(--ease), opacity .3s var(--ease); }
+.nav__burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger.is-open span:nth-child(2) { opacity: 0; }
+.nav__burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 90; background: var(--bg);
+  display: grid; place-items: center;
+  opacity: 0; transform: translateY(-8px); pointer-events: none;
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+.mobile-menu.is-open { opacity: 1; transform: none; pointer-events: auto; }
+.mobile-menu nav { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.mobile-menu a { font-family: var(--f-display); font-size: 2rem; padding: 10px; color: var(--text); }
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 30px; border-radius: 100px; font-size: .92rem; font-weight: 500;
+  letter-spacing: .02em; cursor: pointer; border: 1px solid transparent;
+  transition: transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+  min-height: 48px;
+}
+.btn--primary { background: var(--gold); color: #1a1408; }
+.btn--primary:hover { background: var(--gold-soft); transform: translateY(-3px); }
+.btn--ghost { border-color: var(--line); color: var(--text); }
+.btn--ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+.btn--block { width: 100%; }
+.btn:active { transform: translateY(0) scale(.98); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
+.hero__media { position: absolute; inset: 0; z-index: 0; }
+.hero__img { width: 100%; height: 116%; object-fit: cover; transform: scale(1.06); filter: saturate(.92) contrast(1.03); }
+.hero__scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(12,11,10,.45) 0%, rgba(12,11,10,.15) 30%, rgba(12,11,10,.75) 78%, var(--bg) 100%),
+    radial-gradient(120% 90% at 15% 90%, rgba(12,11,10,.7), transparent 60%);
+}
+.hero__content { position: relative; z-index: 2; max-width: var(--maxw); margin-inline: auto; width: 100%; padding: 0 24px 9vh; }
+.hero__eyebrow { color: var(--gold); letter-spacing: .28em; text-transform: uppercase; font-size: .72rem; font-weight: 500; margin-bottom: 24px; }
+.hero__title {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(3rem, 11vw, 8.5rem); line-height: .94; letter-spacing: -.02em; margin-bottom: 28px;
+}
+.hero__title em { font-style: italic; color: var(--gold); }
+.hero__title .line { display: block; overflow: hidden; }
+.hero__title .line > span { display: block; transform: translateY(110%); }
+.js .hero__title .line > span { animation: heroLine 1s var(--ease) forwards; }
+.hero__title .line:nth-child(2) > span { animation-delay: .14s; }
+@keyframes heroLine { to { transform: translateY(0); } }
+
+.hero__lead { max-width: 46ch; color: #ded8cf; font-size: 1.1rem; margin-bottom: 36px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.hero__scroll { position: absolute; left: 50%; bottom: 26px; z-index: 3; transform: translateX(-50%); width: 26px; height: 42px; border: 1px solid rgba(255,255,255,.4); border-radius: 14px; }
+.hero__scroll span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; background: var(--gold); border-radius: 3px; transform: translateX(-50%); animation: scrollDot 1.8s infinite; }
+@keyframes scrollDot { 0% { opacity: 0; transform: translate(-50%,0); } 30% { opacity: 1; } 60% { opacity: 1; transform: translate(-50%,12px); } 100% { opacity: 0; transform: translate(-50%,16px); } }
+
+/* ---------- Marquee ---------- */
+.marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 22px 0; background: var(--bg-soft); }
+.marquee__track { display: flex; gap: 36px; width: max-content; animation: marquee 28s linear infinite; }
+.marquee__track span { font-family: var(--f-display); font-size: 1.5rem; color: var(--muted); white-space: nowrap; }
+.marquee__track .dot { color: var(--gold); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Stats ---------- */
+.stats { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.stats__grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; }
+.stat { text-align: center; }
+.stat__num { display: block; font-family: var(--f-display); font-size: clamp(2.4rem,5vw,3.4rem); color: var(--gold); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat__label { display: block; margin-top: 10px; color: var(--muted); font-size: .88rem; }
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(72px, 11vw, 150px) 0; }
+.section--tight { padding-bottom: clamp(48px, 8vw, 110px); }
+.section__head { max-width: 760px; margin-bottom: 64px; }
+.section__eyebrow { color: var(--gold); letter-spacing: .28em; text-transform: uppercase; font-size: .72rem; font-weight: 500; margin-bottom: 18px; }
+.section__title { font-family: var(--f-display); font-weight: 300; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.04; letter-spacing: -.015em; }
+.section__sub { margin-top: 20px; color: var(--muted); max-width: 60ch; }
+
+/* ---------- Services ---------- */
+.services { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+.service {
+  position: relative; padding: 38px 34px; border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(180deg, var(--surface), var(--bg-soft));
+  overflow: hidden; transition: transform .4s var(--ease), border-color .4s var(--ease);
+}
+.service::before {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(120% 120% at 100% 0%, rgba(200,169,106,.16), transparent 55%);
+  transition: opacity .4s var(--ease);
+}
+.service:hover { transform: translateY(-6px); border-color: rgba(200,169,106,.45); }
+.service:hover::before { opacity: 1; }
+.service__no { font-family: var(--f-display); color: var(--gold); font-size: .95rem; letter-spacing: .1em; margin-bottom: 22px; }
+.service h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.7rem; margin-bottom: 14px; }
+.service p { color: var(--muted); font-size: .98rem; }
+.service__price { display: inline-block; margin-top: 22px; padding: 7px 15px; border: 1px solid var(--line); border-radius: 100px; font-size: .82rem; color: var(--gold-soft); }
+
+/* ---------- Gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(3,1fr); grid-auto-rows: 240px; gap: 16px; }
+.gallery__item { position: relative; overflow: hidden; border-radius: 14px; margin: 0; }
+.gallery__item--tall { grid-row: span 2; }
+.gallery__item--wide { grid-column: span 2; }
+.gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease), filter .6s var(--ease); filter: saturate(.92); }
+.gallery__item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(12,11,10,.7)); opacity: .7; transition: opacity .4s var(--ease); }
+.gallery__item:hover img { transform: scale(1.07); filter: saturate(1.05); }
+.gallery__item:hover::after { opacity: 1; }
+.gallery__item figcaption {
+  position: absolute; left: 18px; bottom: 16px; z-index: 2; font-family: var(--f-display);
+  font-size: 1rem; letter-spacing: .02em; transform: translateY(8px); opacity: 0; transition: all .4s var(--ease);
+}
+.gallery__item:hover figcaption { transform: none; opacity: 1; }
+
+/* ---------- Before / After ---------- */
+.banda { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+.ticks { list-style: none; margin-top: 26px; display: grid; gap: 12px; }
+.ticks li { position: relative; padding-left: 26px; color: #ded8cf; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(200,169,106,.18); }
+
+.ba__frame { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; user-select: none; touch-action: none; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+.ba__img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ba__before { position: absolute; inset: 0; width: 50%; overflow: hidden; }
+.ba__before .ba__img { width: 100vw; max-width: none; }
+.ba__handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 44px; transform: translateX(-50%); cursor: ew-resize; display: grid; place-items: center; }
+.ba__line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: rgba(255,255,255,.85); }
+.ba__grip { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.ba__grip::before { content: "‹ ›"; color: #1a1408; font-size: .9rem; font-weight: 700; letter-spacing: -1px; }
+.ba__tag { position: absolute; top: 14px; z-index: 3; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: 5px 11px; border-radius: 100px; background: rgba(12,11,10,.6); backdrop-filter: blur(6px); }
+.ba__tag--l { left: 14px; } .ba__tag--r { right: 14px; color: var(--gold-soft); }
+
+/* ---------- About ---------- */
+.about { background: var(--bg-soft); border-block: 1px solid var(--line); }
+.about__grid { display: grid; grid-template-columns: .85fr 1fr; gap: 64px; align-items: center; }
+.about__photo { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/5; }
+.about__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.15) contrast(1.05); }
+.about__text p { color: var(--muted); margin-top: 18px; max-width: 56ch; }
+.link-arrow { display: inline-flex; gap: 10px; align-items: center; margin-top: 30px; color: var(--gold); font-weight: 500; }
+.link-arrow span { transition: transform .25s var(--ease); }
+.link-arrow:hover span { transform: translateX(6px); }
+
+/* ---------- Pricing ---------- */
+.pricing { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; align-items: stretch; }
+.price-card {
+  position: relative; display: flex; flex-direction: column; padding: 40px 32px;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+  transition: transform .4s var(--ease), border-color .4s var(--ease);
+}
+.price-card:hover { transform: translateY(-6px); border-color: rgba(200,169,106,.4); }
+.price-card--featured { background: linear-gradient(180deg, #211c14, var(--surface)); border-color: rgba(200,169,106,.5); }
+.price-card__badge { position: absolute; top: -12px; left: 32px; background: var(--gold); color: #1a1408; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 13px; border-radius: 100px; }
+.price-card__name { font-family: var(--f-display); font-weight: 400; font-size: 1.4rem; margin-bottom: 16px; }
+.price-card__price { font-family: var(--f-display); font-size: 3.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.price-card__price span { font-size: 1rem; color: var(--muted); vertical-align: super; margin-right: 4px; }
+.price-card__price small { font-size: 1rem; color: var(--muted); font-family: var(--f-body); }
+.price-card__hint { color: var(--muted); margin: 10px 0 22px; font-size: .92rem; }
+.price-card ul { list-style: none; display: grid; gap: 12px; margin-bottom: 28px; flex: 1; }
+.price-card li { position: relative; padding-left: 26px; font-size: .92rem; color: #d9d3ca; }
+.price-card li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 600; }
+
+/* ---------- Contact ---------- */
+.contact { background: var(--bg-soft); border-top: 1px solid var(--line); }
+.contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.contact__intro p { color: var(--muted); margin-top: 18px; }
+.contact__details { list-style: none; display: grid; gap: 22px; margin-top: 38px; }
+.contact__details li { display: grid; gap: 4px; }
+.contact__k { color: var(--gold); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; }
+.contact__v { color: var(--text); }
+.contact__v a:hover { color: var(--gold); }
+
+.form { display: grid; gap: 20px; background: var(--surface); padding: 36px; border: 1px solid var(--line); border-radius: 18px; }
+.field { display: grid; gap: 8px; }
+.field label { font-size: .82rem; color: var(--muted); letter-spacing: .04em; }
+.field input, .field select, .field textarea {
+  background: var(--bg); border: 1px solid var(--line); color: var(--text);
+  padding: 13px 15px; border-radius: 10px; font: inherit; font-size: .95rem;
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,169,106,.18); }
+.field.is-invalid input, .field.is-invalid textarea { border-color: #e0726a; }
+.field__err { color: #f0978f; font-size: .8rem; min-height: 1em; }
+.form__note { font-size: .9rem; color: var(--gold-soft); min-height: 1.2em; }
+
+/* ---------- Footer ---------- */
+.footer { padding: 40px 0; border-top: 1px solid var(--line); }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.footer__brand { display: flex; align-items: center; gap: 12px; font-family: var(--f-display); }
+.footer__copy { color: var(--muted); font-size: .84rem; text-align: center; flex: 1; min-width: 220px; }
+.footer__top { color: var(--muted); font-size: .86rem; transition: color .25s var(--ease); }
+.footer__top:hover { color: var(--gold); }
+
+/* ---------- Reveal animations ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .08s; }
+.reveal[data-delay="2"] { transition-delay: .16s; }
+.reveal[data-delay="3"] { transition-delay: .24s; }
+.reveal[data-delay="4"] { transition-delay: .32s; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .banda, .about__grid, .contact__grid { grid-template-columns: 1fr; gap: 40px; }
+  .about__photo { max-width: 420px; }
+  .pricing { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+  .stats__grid { grid-template-columns: repeat(2,1fr); gap: 40px 24px; }
+}
+@media (max-width: 720px) {
+  .nav__links { display: none; }
+  .nav__burger { display: flex; }
+  .services { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+  .gallery__item--wide { grid-column: span 2; }
+  .hero__content { padding-bottom: 12vh; }
+  .form { padding: 26px; }
+}
+@media (max-width: 460px) {
+  .gallery { grid-template-columns: 1fr; grid-auto-rows: 230px; }
+  .gallery__item--wide, .gallery__item--tall { grid-column: auto; grid-row: auto; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  .js .hero__title .line > span { transform: none; }
+  .marquee__track { animation: none; }
+  .hero__scroll span { animation: none; }
+}
+
+</style>
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a href="#leistungen" class="skip-link">Zum Inhalt springen</a>
+
+  <!-- Progress bar -->
+  <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Fotowerder Startseite">
+        <span class="brand__mark">F</span>
+        <span class="brand__name">Fotowerder</span>
+      </a>
+      <nav class="nav__links" aria-label="Hauptnavigation">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#ueber">Über mich</a>
+        <a href="#preise">Preise</a>
+        <a href="#kontakt" class="nav__cta">Anfragen</a>
+      </nav>
+      <button class="nav__burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile Navigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#ueber">Über mich</a>
+      <a href="#preise">Preise</a>
+      <a href="#kontakt">Anfragen</a>
+    </nav>
+  </div>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__img" data-parallax="0.18"
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
+          alt="" fetchpriority="high" />
+        <div class="hero__scrim"></div>
+      </div>
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal">Fotowerder GmbH · Untersiggenthal</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Räume,</span></span>
+          <span class="line"><span>die <em>verkaufen.</em></span></span>
+        </h1>
+        <p class="hero__lead reveal" data-delay="1">
+          Immobilien-, Architektur- und Portraitfotografie, die Emotionen weckt
+          und Ihre Liegenschaft im besten Licht zeigt – in der Region Baden und
+          der ganzen Schweiz.
+        </p>
+        <div class="hero__actions reveal" data-delay="2">
+          <a href="#kontakt" class="btn btn--primary">Projekt anfragen</a>
+          <a href="#portfolio" class="btn btn--ghost">Arbeiten ansehen</a>
+        </div>
+      </div>
+      <a href="#leistungen" class="hero__scroll" aria-label="Weiter scrollen">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Immobilienfotografie</span><span class="dot">•</span>
+        <span>Architektur</span><span class="dot">•</span>
+        <span>Drohnenaufnahmen</span><span class="dot">•</span>
+        <span>Virtuelles Möblieren</span><span class="dot">•</span>
+        <span>Portrait & Corporate</span><span class="dot">•</span>
+        <span>Immobilienfotografie</span><span class="dot">•</span>
+        <span>Architektur</span><span class="dot">•</span>
+        <span>Drohnenaufnahmen</span><span class="dot">•</span>
+        <span>Virtuelles Möblieren</span><span class="dot">•</span>
+        <span>Portrait & Corporate</span><span class="dot">•</span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="stats" aria-label="Zahlen & Fakten">
+      <div class="container stats__grid">
+        <div class="stat reveal">
+          <span class="stat__num" data-count="2013" data-format="year">2013</span>
+          <span class="stat__label">Im Hauptberuf Fotograf seit</span>
+        </div>
+        <div class="stat reveal" data-delay="1">
+          <span class="stat__num" data-count="500" data-suffix="+">0</span>
+          <span class="stat__label">Liegenschaften in Szene gesetzt</span>
+        </div>
+        <div class="stat reveal" data-delay="2">
+          <span class="stat__num" data-count="48" data-suffix="h">0</span>
+          <span class="stat__label">Bilder oft schon in 3–4 Werktagen</span>
+        </div>
+        <div class="stat reveal" data-delay="3">
+          <span class="stat__num" data-count="100" data-suffix="%">0</span>
+          <span class="stat__label">Uneingeschränkte Nutzungsrechte</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEISTUNGEN -->
+    <section class="section" id="leistungen">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__eyebrow">Leistungen</p>
+          <h2 class="section__title">Alles aus einer Hand –<br />vom ersten Klick bis zum fertigen Bild.</h2>
+        </header>
+
+        <div class="services">
+          <article class="service reveal">
+            <div class="service__no">01</div>
+            <h3>Immobilien­fotografie</h3>
+            <p>Vom Einzimmer-Apartment bis zur Seevilla: eine vollständige Foto­dokumentation, die Grösse, Licht und Atmosphäre Ihrer Liegenschaft einfängt.</p>
+            <span class="service__price">ab CHF 890.–</span>
+          </article>
+
+          <article class="service reveal" data-delay="1">
+            <div class="service__no">02</div>
+            <h3>Architektur & Drohne</h3>
+            <p>Werbe-Kurzfilme und Aufnahmen vom Boden wie aus der Luft. Perspektiven, die das Gebäude und seine Umgebung wirken lassen.</p>
+            <span class="service__price">Video auf Anfrage</span>
+          </article>
+
+          <article class="service reveal" data-delay="2">
+            <div class="service__no">03</div>
+            <h3>Virtuelles Möblieren</h3>
+            <p>Leere Räume fotorealistisch einrichten, störende Objekte entfernen oder komplett virtuell renovieren – mit modernen Möbeln und neuen Böden.</p>
+            <span class="service__price">CHF 25 – 490 / Bild</span>
+          </article>
+
+          <article class="service reveal" data-delay="3">
+            <div class="service__no">04</div>
+            <h3>Portrait & Corporate</h3>
+            <p>Authentische Business- und Portraitaufnahmen im Studio Gebenstorf oder in der Region Baden – inklusive Beauty-Retusche auf Wunsch.</p>
+            <span class="service__price">ab CHF 160.–</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section section--tight" id="portfolio">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__eyebrow">Portfolio</p>
+          <h2 class="section__title">Ausgewählte Arbeiten</h2>
+          <p class="section__sub">Ein Auszug aus aktuellen Immobilien- und Architekturprojekten. Platzhalter – hier erscheinen Ihre eigenen Aufnahmen.</p>
+        </header>
+      </div>
+
+      <div class="gallery container">
+        <figure class="gallery__item gallery__item--tall reveal">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80" alt="Modernes Wohnzimmer mit grossen Fensterfronten und Tageslicht" />
+          <figcaption>Wohnen · Baden</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" data-delay="1">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80" alt="Helle Küche mit Kochinsel in einer Neubauwohnung" />
+          <figcaption>Küche · Neubau</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" data-delay="2">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=80" alt="Schlafzimmer mit warmer Abendstimmung" />
+          <figcaption>Interieur · Detail</figcaption>
+        </figure>
+        <figure class="gallery__item gallery__item--wide reveal">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80" alt="Moderne Villa aus der Aussenperspektive bei Sonnenuntergang" />
+          <figcaption>Architektur · Aussenansicht</figcaption>
+        </figure>
+        <figure class="gallery__item reveal" data-delay="1">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80" alt="Gemütliches Schlafzimmer mit Naturlicht" />
+          <figcaption>Wohnen · Detail</figcaption>
+        </figure>
+        <figure class="gallery__item gallery__item--tall reveal" data-delay="2">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=80" alt="Designorientiertes Wohnzimmer mit Sofa und Pflanzen" />
+          <figcaption>Staging · Wohnraum</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER -->
+    <section class="section" id="bearbeitung">
+      <div class="container banda">
+        <div class="banda__text reveal">
+          <p class="section__eyebrow">Bildbearbeitung</p>
+          <h2 class="section__title">Aus „leer" wird „verkauft".</h2>
+          <p class="section__sub">
+            Virtuelles Möblieren verwandelt nüchterne Rohbauten in einladende
+            Wohnträume – fotorealistisch, schnell und deutlich günstiger als
+            echtes Home-Staging. Bewegen Sie den Regler.
+          </p>
+          <ul class="ticks">
+            <li>Objekte entfernen · CHF 25 – 39 / Bild</li>
+            <li>Virtuelles Möblieren · CHF 95 / Bild</li>
+            <li>Möblieren + Renovieren · CHF 250 – 490 / Bild</li>
+          </ul>
+        </div>
+
+        <div class="ba reveal" data-delay="1">
+          <div class="ba__frame" id="ba">
+            <img class="ba__img ba__img--after" src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=80" alt="Wohnzimmer nach dem virtuellen Möblieren – vollständig eingerichtet" />
+            <div class="ba__before" id="ba-before">
+              <img class="ba__img" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=80" alt="Leerer Raum vor der Bearbeitung" />
+            </div>
+            <div class="ba__handle" id="ba-handle" role="slider" tabindex="0" aria-label="Vorher-Nachher-Vergleich" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <span class="ba__line"></span>
+              <span class="ba__grip"></span>
+            </div>
+            <span class="ba__tag ba__tag--l">Vorher</span>
+            <span class="ba__tag ba__tag--r">Nachher</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÜBER MICH -->
+    <section class="section about" id="ueber">
+      <div class="container about__grid">
+        <div class="about__photo reveal">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Portrait von Daniel Werder, Fotograf bei Fotowerder" />
+        </div>
+        <div class="about__text">
+          <p class="section__eyebrow reveal">Über mich</p>
+          <h2 class="section__title reveal" data-delay="1">Daniel Werder.<br />Aus Leidenschaft Fotograf.</h2>
+          <p class="reveal" data-delay="2">
+            17 Jahre lang war ich in der Gastronomie zu Hause – dort habe ich
+            gelernt, was Gastfreundschaft, Atmosphäre und Liebe zum Detail
+            bedeuten. 2013 habe ich mein Hobby zum Beruf gemacht und fotografiere
+            seither hauptberuflich für private und geschäftliche Kundinnen und
+            Kunden in der ganzen Schweiz.
+          </p>
+          <p class="reveal" data-delay="3">
+            Mein Anspruch: Bilder, die nicht nur dokumentieren, sondern eine
+            Geschichte erzählen. Ob Liegenschaft, Architektur oder Portrait – ich
+            arbeite präzise, unkompliziert und liefere in höchster Auflösung,
+            meist innert 3–4 Werktagen.
+          </p>
+          <a href="#kontakt" class="link-arrow reveal" data-delay="4">Lernen wir uns kennen <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREISE -->
+    <section class="section" id="preise">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__eyebrow">Preise</p>
+          <h2 class="section__title">Transparente Pakete</h2>
+          <p class="section__sub">Alle Preise inkl. MwSt. und uneingeschränkter Nutzungsrechte. Reisekosten CHF 0.80 / km ab Untersiggenthal zzgl. Parkgebühren.</p>
+        </header>
+
+        <div class="pricing">
+          <article class="price-card reveal">
+            <h3 class="price-card__name">Portrait</h3>
+            <p class="price-card__price"><span>CHF</span>160<small>.–</small></p>
+            <p class="price-card__hint">10-Minuten-Shooting</p>
+            <ul>
+              <li>Studio Gebenstorf oder Region Baden</li>
+              <li>Bilder in höchster Auflösung</li>
+              <li>Schärfung, Belichtung & Farbkorrektur</li>
+              <li>Beauty-Retusche optional (CHF 35 / Bild)</li>
+            </ul>
+            <a href="#kontakt" class="btn btn--ghost btn--block">Termin anfragen</a>
+          </article>
+
+          <article class="price-card price-card--featured reveal" data-delay="1">
+            <span class="price-card__badge">Beliebt</span>
+            <h3 class="price-card__name">Immobilien</h3>
+            <p class="price-card__price"><span>CHF</span>890<small>.–</small></p>
+            <p class="price-card__hint">Komplette Fotodokumentation</p>
+            <ul>
+              <li>Innen- & Aussenaufnahmen</li>
+              <li>Professionelle Nachbearbeitung</li>
+              <li>Optional: Werbe-Kurzfilm & Drohne</li>
+              <li>Lieferung in 3–4 Werktagen</li>
+            </ul>
+            <a href="#kontakt" class="btn btn--primary btn--block">Projekt anfragen</a>
+          </article>
+
+          <article class="price-card reveal" data-delay="2">
+            <h3 class="price-card__name">Bildbearbeitung</h3>
+            <p class="price-card__price"><span>CHF</span>95<small>/ Bild</small></p>
+            <p class="price-card__hint">Virtuelles Möblieren</p>
+            <ul>
+              <li>Objekte entfernen ab CHF 25</li>
+              <li>Fotorealistische Einrichtung</li>
+              <li>Virtuell renovieren CHF 250–490</li>
+              <li>Schnelle, saubere Umsetzung</li>
+            </ul>
+            <a href="#kontakt" class="btn btn--ghost btn--block">Bilder senden</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section contact" id="kontakt">
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <p class="section__eyebrow reveal">Kontakt</p>
+          <h2 class="section__title reveal" data-delay="1">Erzählen Sie mir<br />von Ihrem Projekt.</h2>
+          <p class="reveal" data-delay="2">Ich melde mich in der Regel innert 24 Stunden. Foto-Termine werktags 17:30–18:30 Uhr.</p>
+
+          <ul class="contact__details reveal" data-delay="3">
+            <li>
+              <span class="contact__k">Atelier</span>
+              <span class="contact__v">Fotowerder GmbH · Höhenweg 71<br />5417 Untersiggenthal</span>
+            </li>
+            <li>
+              <span class="contact__k">Studio</span>
+              <span class="contact__v">Gebenstorf · Region Baden</span>
+            </li>
+            <li>
+              <span class="contact__k">E-Mail</span>
+              <span class="contact__v"><a href="mailto:info@fotowerder.ch">info@fotowerder.ch</a></span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form reveal" data-delay="2" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
+            <span class="field__err" data-for="name"></span>
+          </div>
+          <div class="field">
+            <label for="email">E-Mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+            <span class="field__err" data-for="email"></span>
+          </div>
+          <div class="field">
+            <label for="topic">Anliegen</label>
+            <select id="topic" name="topic">
+              <option value="immobilien">Immobilienfotografie</option>
+              <option value="architektur">Architektur & Drohne</option>
+              <option value="bearbeitung">Bildbearbeitung / Staging</option>
+              <option value="portrait">Portrait & Corporate</option>
+              <option value="anderes">Etwas anderes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Nachricht</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <span class="field__err" data-for="message"></span>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Anfrage senden</button>
+          <p class="form__note" id="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark">F</span>
+        <span>Fotowerder GmbH</span>
+      </div>
+      <p class="footer__copy">© <span id="year">2026</span> Fotowerder GmbH · Untersiggenthal · Immobilien- & Architekturfotografie</p>
+      <a href="#top" class="footer__top">Nach oben ↑</a>
+    </div>
+  </footer>
+
+  <script>
+/* ============================================================
+   Fotowerder — Interactions & Animations
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+
+  /* ---- Year ---- */
+  const yearEl = $('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---- Sticky nav + scroll progress ---- */
+  const nav = $('#nav');
+  const progress = $('#progress-bar');
+  let ticking = false;
+
+  function onScroll() {
+    const y = window.scrollY;
+    if (nav) nav.classList.toggle('is-scrolled', y > 40);
+    if (progress) {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    }
+    // Parallax hero
+    if (!reduceMotion) {
+      $$('[data-parallax]').forEach((el) => {
+        const speed = parseFloat(el.dataset.parallax) || 0.2;
+        el.style.transform = `scale(1.06) translateY(${y * speed}px)`;
+      });
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive: true });
+  onScroll();
+
+  /* ---- Mobile menu ---- */
+  const burger = $('#burger');
+  const menu = $('#mobile-menu');
+  function setMenu(open) {
+    if (!menu || !burger) return;
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.toggle('is-open', open));
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 350);
+  }
+  if (burger) burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+  if (menu) $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  /* ---- Reveal on scroll ---- */
+  const revealEls = $$('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-in'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  }
+
+  /* ---- Animated counters ---- */
+  const counters = $$('[data-count]');
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const isYear = el.dataset.format === 'year';
+    if (reduceMotion || isYear) { el.textContent = target + suffix; return; }
+    const dur = 1600;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    const cio = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => { if (e.isIntersecting) { animateCount(e.target); obs.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => cio.observe(el));
+  } else {
+    counters.forEach((el) => { el.textContent = el.dataset.count + (el.dataset.suffix || ''); });
+  }
+
+  /* ---- Before / After slider ---- */
+  const ba = $('#ba');
+  if (ba) {
+    const before = $('#ba-before');
+    const handle = $('#ba-handle');
+    let dragging = false;
+
+    function setPos(clientX) {
+      const rect = ba.getBoundingClientRect();
+      let pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(0, Math.min(100, pct));
+      before.style.width = pct + '%';
+      handle.style.left = pct + '%';
+      handle.setAttribute('aria-valuenow', Math.round(pct));
+    }
+    const startDrag = () => { dragging = true; document.body.style.cursor = 'ew-resize'; };
+    const endDrag = () => { dragging = false; document.body.style.cursor = ''; };
+
+    handle.addEventListener('pointerdown', (e) => { startDrag(); handle.setPointerCapture(e.pointerId); });
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointermove', (e) => { if (dragging) setPos(e.clientX); });
+    ba.addEventListener('pointerdown', (e) => { if (e.target !== handle) setPos(e.clientX); });
+
+    handle.addEventListener('keydown', (e) => {
+      const cur = parseFloat(handle.getAttribute('aria-valuenow')) || 50;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); apply(cur - 4); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); apply(cur + 4); }
+      function apply(v) {
+        v = Math.max(0, Math.min(100, v));
+        before.style.width = v + '%'; handle.style.left = v + '%';
+        handle.setAttribute('aria-valuenow', Math.round(v));
+      }
+    });
+  }
+
+  /* ---- Contact form validation ---- */
+  const form = $('#contact-form');
+  if (form) {
+    const note = $('#form-note');
+    const setError = (field, msg) => {
+      const wrap = field.closest('.field');
+      const err = $('.field__err', wrap);
+      wrap.classList.toggle('is-invalid', !!msg);
+      if (err) err.textContent = msg || '';
+    };
+    const validate = (field) => {
+      const v = field.value.trim();
+      if (field.required && !v) { setError(field, 'Bitte ausfüllen.'); return false; }
+      if (field.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+        setError(field, 'Bitte gültige E-Mail eingeben.'); return false;
+      }
+      setError(field, ''); return true;
+    };
+
+    $$('input, textarea', form).forEach((f) => {
+      f.addEventListener('blur', () => validate(f));
+      f.addEventListener('input', () => { if (f.closest('.field').classList.contains('is-invalid')) validate(f); });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fields = $$('[required]', form);
+      let ok = true, first = null;
+      fields.forEach((f) => { if (!validate(f)) { ok = false; if (!first) first = f; } });
+      if (!ok) { if (first) first.focus(); note.textContent = 'Bitte prüfen Sie die markierten Felder.'; return; }
+      const btn = $('button[type="submit"]', form);
+      btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      // Demo: kein Backend angebunden – hier würde der Versand erfolgen.
+      setTimeout(() => {
+        note.textContent = 'Danke! Ihre Anfrage ist eingegangen – ich melde mich innert 24 Stunden.';
+        form.reset(); btn.disabled = false; btn.textContent = 'Anfrage senden';
+      }, 900);
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
