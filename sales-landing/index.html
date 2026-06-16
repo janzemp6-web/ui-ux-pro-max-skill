@@ -27,10 +27,32 @@
       --radius: 18px;
       --shadow: 0 24px 60px -20px rgba(99, 102, 241, 0.35);
       --maxw: 1180px;
+      --header-bg: rgba(11, 11, 18, 0.6);
+      --mockup-bg: linear-gradient(160deg, #15151f, #0e0e17);
+      --input-bg: rgba(0, 0, 0, 0.25);
+      --orb-a: 0.45; --orb-b: 0.30; --orb-c: 0.28;
+    }
+
+    /* Helles Theme */
+    :root[data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-soft: #ffffff;
+      --surface: rgba(17, 17, 31, 0.035);
+      --surface-strong: rgba(17, 17, 31, 0.06);
+      --border: rgba(17, 17, 31, 0.10);
+      --border-strong: rgba(17, 17, 31, 0.16);
+      --text: #14141f;
+      --muted: #585870;
+      --shadow: 0 24px 60px -24px rgba(99, 102, 241, 0.28);
+      --header-bg: rgba(255, 255, 255, 0.72);
+      --mockup-bg: linear-gradient(160deg, #ffffff, #eef1f8);
+      --input-bg: rgba(17, 17, 31, 0.04);
+      --orb-a: 0.16; --orb-b: 0.12; --orb-c: 0.12;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    body, .orb, .mockup, header, .field input, .field textarea, .field select { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
 
     body {
       margin: 0;
@@ -59,9 +81,9 @@
     /* ---------- Background glow ---------- */
     .bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
     .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45; }
-    .orb.a { width: 520px; height: 520px; background: #6366f1; top: -160px; left: -120px; }
-    .orb.b { width: 440px; height: 440px; background: #22d3ee; top: 30%; right: -140px; opacity: 0.30; }
-    .orb.c { width: 480px; height: 480px; background: #8b5cf6; bottom: -180px; left: 30%; opacity: 0.28; }
+    .orb.a { width: 520px; height: 520px; background: #6366f1; top: -160px; left: -120px; opacity: var(--orb-a); }
+    .orb.b { width: 440px; height: 440px; background: #22d3ee; top: 30%; right: -140px; opacity: var(--orb-b); }
+    .orb.c { width: 480px; height: 480px; background: #8b5cf6; bottom: -180px; left: 30%; opacity: var(--orb-c); }
 
     /* ---------- Buttons ---------- */
     .btn {
@@ -81,7 +103,7 @@
     header {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(11, 11, 18, 0.6);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
@@ -92,6 +114,15 @@
     .nav-links a:hover { color: var(--text); }
     .nav-cta { display: flex; align-items: center; gap: 14px; }
     .burger { display: none; background: none; border: 0; color: var(--text); cursor: pointer; }
+    .theme-toggle {
+      width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+      display: grid; place-items: center; transition: background .2s, transform .2s;
+    }
+    .theme-toggle:hover { background: var(--surface-strong); transform: translateY(-1px); }
+    .theme-toggle .i-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .i-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .i-moon { display: block; }
 
     /* ---------- Sections ---------- */
     section { padding: 96px 0; }
@@ -118,7 +149,7 @@
     /* Browser mockup */
     .mockup {
       border-radius: 20px; border: 1px solid var(--border-strong);
-      background: linear-gradient(160deg, #15151f, #0e0e17);
+      background: var(--mockup-bg);
       box-shadow: var(--shadow); overflow: hidden;
       transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
       transition: transform .5s ease;
@@ -221,7 +252,7 @@
     .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px; }
     .field input, .field textarea, .field select {
       width: 100%; padding: 13px 15px; border-radius: 12px; font-size: 15px; font-family: inherit;
-      background: rgba(0,0,0,.25); border: 1px solid var(--border-strong); color: var(--text);
+      background: var(--input-bg); border: 1px solid var(--border-strong); color: var(--text);
     }
     .field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--violet); outline-offset: 1px; border-color: transparent; }
     .field textarea { resize: vertical; min-height: 96px; }
@@ -284,6 +315,10 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-cta">
+        <button class="theme-toggle" id="themeToggle" aria-label="Hell-/Dunkelmodus umschalten" title="Hell/Dunkel">
+          <svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         <a href="#kontakt" class="btn btn-primary">Projekt starten</a>
         <button class="burger" id="burger" aria-label="Menü öffnen">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -601,6 +636,17 @@
   </footer>
 
   <script>
+    // Theme: System-Einstellung respektieren + manueller Umschalter (gespeichert)
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    root.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
     // Mobile menu
     const burger = document.getElementById('burger');
     const navLinks = document.getElementById('navLinks');
