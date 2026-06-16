@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurum Studio – Websites, die verkaufen</title>
+  <meta name="description" content="Aurum Studio gestaltet und entwickelt moderne, schnelle Websites, die aus Besuchern Kunden machen. Festpreis-Pakete, klarer Ablauf, in 14 Tagen online." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --bg-soft: #12121d;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-strong: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f4f4f8;
+      --muted: #a6a6bb;
+      --indigo: #6366f1;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --grad: linear-gradient(120deg, #6366f1 0%, #8b5cf6 45%, #22d3ee 100%);
+      --radius: 18px;
+      --shadow: 0 24px 60px -20px rgba(99, 102, 241, 0.35);
+      --maxw: 1180px;
+      --header-bg: rgba(11, 11, 18, 0.6);
+      --mockup-bg: linear-gradient(160deg, #15151f, #0e0e17);
+      --input-bg: rgba(0, 0, 0, 0.25);
+      --orb-a: 0.45; --orb-b: 0.30; --orb-c: 0.28;
+    }
+
+    /* Helles Theme */
+    :root[data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-soft: #ffffff;
+      --surface: rgba(17, 17, 31, 0.035);
+      --surface-strong: rgba(17, 17, 31, 0.06);
+      --border: rgba(17, 17, 31, 0.10);
+      --border-strong: rgba(17, 17, 31, 0.16);
+      --text: #14141f;
+      --muted: #585870;
+      --shadow: 0 24px 60px -24px rgba(99, 102, 241, 0.28);
+      --header-bg: rgba(255, 255, 255, 0.72);
+      --mockup-bg: linear-gradient(160deg, #ffffff, #eef1f8);
+      --input-bg: rgba(17, 17, 31, 0.04);
+      --orb-a: 0.16; --orb-b: 0.12; --orb-c: 0.12;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body, .orb, .mockup, header, .field input, .field textarea, .field select { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display { font-family: "Sora", system-ui, sans-serif; line-height: 1.1; letter-spacing: -0.02em; }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    .gradient-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ---------- Background glow ---------- */
+    .bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45; }
+    .orb.a { width: 520px; height: 520px; background: #6366f1; top: -160px; left: -120px; opacity: var(--orb-a); }
+    .orb.b { width: 440px; height: 440px; background: #22d3ee; top: 30%; right: -140px; opacity: var(--orb-b); }
+    .orb.c { width: 480px; height: 480px; background: #8b5cf6; bottom: -180px; left: 30%; opacity: var(--orb-c); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 24px; border-radius: 999px;
+      font-weight: 600; font-size: 15px; cursor: pointer;
+      border: 1px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      min-height: 48px;
+    }
+    .btn-primary { background: var(--grad); color: #fff; box-shadow: var(--shadow); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 28px 70px -18px rgba(99,102,241,.55); }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-ghost:hover { background: var(--surface-strong); transform: translateY(-2px); }
+    .btn svg { width: 18px; height: 18px; }
+
+    /* ---------- Nav ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: "Sora"; font-weight: 700; font-size: 19px; }
+    .brand .mark { width: 30px; height: 30px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; font-size: 15px; color: #fff; }
+    .nav-links { display: flex; gap: 30px; align-items: center; font-size: 15px; }
+    .nav-links a { color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { display: flex; align-items: center; gap: 14px; }
+    .burger { display: none; background: none; border: 0; color: var(--text); cursor: pointer; }
+    .theme-toggle {
+      width: 44px; height: 44px; border-radius: 12px; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+      display: grid; place-items: center; transition: background .2s, transform .2s;
+    }
+    .theme-toggle:hover { background: var(--surface-strong); transform: translateY(-1px); }
+    .theme-toggle .i-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .i-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .i-moon { display: block; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 96px 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--violet); background: rgba(139, 92, 246, .12);
+      border: 1px solid rgba(139, 92, 246, .25); padding: 7px 14px; border-radius: 999px;
+    }
+    .section-head { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 44px); margin: 18px 0 14px; }
+    .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 80px 0 70px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .hero h1 { font-size: clamp(38px, 6vw, 68px); font-weight: 800; margin: 22px 0 20px; }
+    .hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 32px; max-width: 540px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 36px; margin-top: 44px; }
+    .hero-stats .num { font-family: "Sora"; font-size: 28px; font-weight: 700; }
+    .hero-stats .lbl { font-size: 13px; color: var(--muted); }
+
+    /* Browser mockup */
+    .mockup {
+      border-radius: 20px; border: 1px solid var(--border-strong);
+      background: var(--mockup-bg);
+      box-shadow: var(--shadow); overflow: hidden;
+      transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
+      transition: transform .5s ease;
+    }
+    .mockup:hover { transform: perspective(1200px) rotateY(0) rotateX(0); }
+    .mockup-bar { display: flex; align-items: center; gap: 7px; padding: 13px 16px; border-bottom: 1px solid var(--border); }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+    .mockup-url { margin-left: 12px; font-size: 12px; color: var(--muted); background: var(--surface); padding: 5px 12px; border-radius: 8px; flex: 1; }
+    .mockup-body { padding: 26px; }
+    .mk-hero { height: 130px; border-radius: 12px; background: var(--grad); margin-bottom: 18px; position: relative; overflow: hidden; }
+    .mk-hero::after { content:""; position:absolute; inset:0; background: radial-gradient(circle at 70% 30%, rgba(255,255,255,.35), transparent 60%); }
+    .mk-line { height: 11px; border-radius: 6px; background: var(--surface-strong); margin-bottom: 11px; }
+    .mk-line.w70 { width: 70%; } .mk-line.w50 { width: 50%; } .mk-line.w90 { width: 90%; }
+    .mk-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .mk-card { height: 70px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+
+    /* ---------- Logos ---------- */
+    .logos { padding: 40px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .logos p { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 24px; }
+    .logo-row { display: flex; justify-content: center; align-items: center; gap: 50px; flex-wrap: wrap; opacity: .7; }
+    .logo-row span { font-family: "Sora"; font-weight: 700; font-size: 20px; color: var(--muted); }
+
+    /* ---------- Cards / Services ---------- */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 30px; transition: transform .25s ease, border-color .25s ease, background .25s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--border-strong); background: var(--surface-strong); }
+    .card .icon {
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      background: rgba(99,102,241,.14); border: 1px solid rgba(99,102,241,.3); margin-bottom: 20px;
+    }
+    .card .icon svg { width: 26px; height: 26px; stroke: var(--cyan); }
+    .card h3 { font-size: 20px; margin: 0 0 10px; }
+    .card p { color: var(--muted); margin: 0; font-size: 15px; }
+
+    /* ---------- Process ---------- */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: step; }
+    .step { position: relative; padding-top: 18px; }
+    .step .n {
+      font-family: "Sora"; font-weight: 800; font-size: 17px; width: 44px; height: 44px;
+      border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; margin-bottom: 16px;
+    }
+    .step h3 { font-size: 18px; margin: 0 0 8px; }
+    .step p { color: var(--muted); font-size: 14px; margin: 0; }
+
+    /* ---------- Pricing ---------- */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+    .plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 34px 30px; display: flex; flex-direction: column;
+    }
+    .plan.featured {
+      border-color: transparent; background:
+        linear-gradient(var(--bg-soft), var(--bg-soft)) padding-box,
+        var(--grad) border-box;
+      border: 1.5px solid transparent; box-shadow: var(--shadow); position: relative;
+    }
+    .plan .tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--grad); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 16px; border-radius: 999px; }
+    .plan h3 { font-size: 20px; margin: 0 0 6px; }
+    .plan .desc { color: var(--muted); font-size: 14px; margin: 0 0 22px; min-height: 40px; }
+    .plan .price { font-family: "Sora"; font-size: 42px; font-weight: 800; margin-bottom: 4px; }
+    .plan .price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .plan ul { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 13px; }
+    .plan li { display: flex; gap: 11px; align-items: flex-start; font-size: 15px; color: #d7d7e3; }
+    .plan li svg { width: 19px; height: 19px; stroke: var(--cyan); flex-shrink: 0; margin-top: 2px; }
+    .plan .btn { width: 100%; justify-content: center; margin-top: auto; }
+
+    /* ---------- Testimonials ---------- */
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .quote { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .quote .stars { color: #fbbf24; margin-bottom: 14px; letter-spacing: 2px; }
+    .quote p { font-size: 15px; margin: 0 0 22px; }
+    .quote .who { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font-weight: 700; font-family: "Sora"; color: #fff; }
+    .who .name { font-weight: 600; font-size: 14px; }
+    .who .role { font-size: 13px; color: var(--muted); }
+
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 760px; margin: 0 auto; }
+    details { border: 1px solid var(--border); border-radius: 14px; padding: 4px 22px; margin-bottom: 14px; background: var(--surface); }
+    details[open] { border-color: var(--border-strong); }
+    summary { cursor: pointer; font-family: "Sora"; font-weight: 600; font-size: 17px; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary .chev { transition: transform .25s; flex-shrink: 0; }
+    details[open] summary .chev { transform: rotate(180deg); }
+    details p { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+
+    /* ---------- Final CTA / form ---------- */
+    .cta-box {
+      background: linear-gradient(140deg, rgba(99,102,241,.16), rgba(34,211,238,.10));
+      border: 1px solid var(--border-strong); border-radius: 28px; padding: 56px;
+    }
+    .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .cta-grid h2 { font-size: clamp(28px, 4vw, 40px); margin: 14px 0 16px; }
+    .cta-grid p { color: var(--muted); margin: 0; font-size: 17px; }
+    form { display: grid; gap: 16px; }
+    .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 13px 15px; border-radius: 12px; font-size: 15px; font-family: inherit;
+      background: var(--input-bg); border: 1px solid var(--border-strong); color: var(--text);
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--violet); outline-offset: 1px; border-color: transparent; }
+    .field textarea { resize: vertical; min-height: 96px; }
+    .form-note { font-size: 13px; color: var(--muted); margin: 0; }
+    .form-success { display: none; padding: 16px; border-radius: 12px; background: rgba(34,211,238,.12); border: 1px solid rgba(34,211,238,.35); font-size: 15px; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--border); padding: 56px 0 40px; }
+    .foot-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; margin-bottom: 40px; }
+    .foot-col h4 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 16px; }
+    .foot-col a { display: block; color: var(--muted); font-size: 15px; margin-bottom: 10px; transition: color .2s; }
+    .foot-col a:hover { color: var(--text); }
+    .foot-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+
+    /* ---------- Reveal animation ---------- */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero-grid, .cta-grid { grid-template-columns: 1fr; }
+      .grid-3, .pricing, .quotes { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .burger { display: block; }
+      .mockup { transform: none; }
+      .hero { padding: 50px 0; }
+      section { padding: 64px 0; }
+      .cta-box { padding: 32px 24px; }
+      .nav-links.open {
+        display: flex; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column;
+        background: var(--bg-soft); padding: 20px 24px; gap: 18px; border-bottom: 1px solid var(--border);
+      }
+    }
+    @media (max-width: 560px) {
+      .steps { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  </div>
+
+  <!-- ===== NAV ===== -->
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand"><span class="mark">A</span> Aurum&nbsp;Studio</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#preise">Preise</a>
+        <a href="#stimmen">Referenzen</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="theme-toggle" id="themeToggle" aria-label="Hell-/Dunkelmodus umschalten" title="Hell/Dunkel">
+          <svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#kontakt" class="btn btn-primary">Projekt starten</a>
+        <button class="burger" id="burger" aria-label="Menü öffnen">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">✦ Webdesign &amp; Entwicklung</span>
+          <h1>Websites, die <span class="gradient-text">verkaufen</span> – nicht nur gut aussehen.</h1>
+          <p class="lead">Wir gestalten und entwickeln blitzschnelle, conversion-starke Websites für Selbstständige und Unternehmen. Festpreis, klarer Ablauf, in 14&nbsp;Tagen online.</p>
+          <div class="hero-actions">
+            <a href="#kontakt" class="btn btn-primary">
+              Kostenlose Beratung
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#preise" class="btn btn-ghost">Pakete &amp; Preise</a>
+          </div>
+          <div class="hero-stats">
+            <div><div class="num gradient-text">120+</div><div class="lbl">Projekte umgesetzt</div></div>
+            <div><div class="num gradient-text">14 Tage</div><div class="lbl">Bis online</div></div>
+            <div><div class="num gradient-text">4,9★</div><div class="lbl">Kundenbewertung</div></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="mockup">
+            <div class="mockup-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="mockup-url">https://ihre-marke.de</span>
+            </div>
+            <div class="mockup-body">
+              <div class="mk-hero"></div>
+              <div class="mk-line w90"></div>
+              <div class="mk-line w70"></div>
+              <div class="mk-line w50"></div>
+              <div class="mk-cards"><div class="mk-card"></div><div class="mk-card"></div><div class="mk-card"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LOGOS ===== -->
+    <div class="logos">
+      <div class="wrap">
+        <p>Vertrauen von wachsenden Marken</p>
+        <div class="logo-row">
+          <span>Nordlicht</span><span>Verde&amp;Co</span><span>Helio</span><span>Panorama</span><span>Brückner</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LEISTUNGEN ===== -->
+    <section id="leistungen">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Leistungen</span>
+          <h2>Alles für Ihren Auftritt – aus einer Hand</h2>
+          <p>Von der Strategie über das Design bis zur fertigen, gepflegten Website. Sie haben einen Ansprechpartner für alles.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+            <h3>Webdesign</h3>
+            <p>Individuelles, modernes Design, das Ihre Marke widerspiegelt und Besucher zu Kunden macht – kein Baukasten von der Stange.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <h3>Entwicklung</h3>
+            <p>Sauber programmiert, schnell und sicher. Optimiert für Ladezeit, Suchmaschinen und alle Geräte – von Handy bis Desktop.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <h3>SEO &amp; Performance</h3>
+            <p>Damit Sie gefunden werden: technisches SEO, blitzschnelle Ladezeiten und beste Google-Core-Web-Vitals von Tag eins.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>Texte &amp; Inhalte</h3>
+            <p>Überzeugende Texte und stimmige Bildwelten. Wir sorgen dafür, dass Ihre Botschaft sitzt und Vertrauen aufbaut.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <h3>Hosting &amp; Pflege</h3>
+            <p>Wartung, Updates, Backups und Erreichbarkeit – wir kümmern uns, damit Ihre Website immer läuft. Sorglos-Paket inklusive.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+            <h3>Analyse &amp; Wachstum</h3>
+            <p>Datenschutzkonformes Tracking und laufende Optimierung. Wir messen, was funktioniert – und holen mehr aus Ihrer Seite raus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABLAUF ===== -->
+    <section id="ablauf" style="background: var(--bg-soft); border-block: 1px solid var(--border);">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">So arbeiten wir</span>
+          <h2>In 4 Schritten zur fertigen Website</h2>
+          <p>Klar, transparent und ohne Überraschungen. Sie wissen jederzeit, woran wir gerade arbeiten.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><div class="n">1</div><h3>Kennenlernen</h3><p>Kostenloses Erstgespräch. Wir verstehen Ihr Ziel, Ihre Zielgruppe und definieren den Umfang.</p></div>
+          <div class="step reveal"><div class="n">2</div><h3>Konzept &amp; Design</h3><p>Sie erhalten ein maßgeschneidertes Designkonzept und Festpreis-Angebot – noch vor dem Start.</p></div>
+          <div class="step reveal"><div class="n">3</div><h3>Umsetzung</h3><p>Wir bauen Ihre Website, befüllen sie mit Inhalten und testen auf allen Geräten.</p></div>
+          <div class="step reveal"><div class="n">4</div><h3>Launch &amp; Support</h3><p>Wir gehen live und bleiben an Ihrer Seite – mit Pflege, Updates und schnellem Support.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PREISE ===== -->
+    <section id="preise">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Pakete</span>
+          <h2>Transparente Festpreise</h2>
+          <p>Keine versteckten Kosten. Wählen Sie das Paket, das zu Ihnen passt – jederzeit erweiterbar.</p>
+        </div>
+        <div class="pricing">
+          <div class="plan reveal">
+            <h3>Starter</h3>
+            <p class="desc">Der perfekte Online-Auftritt für Selbstständige und kleine Betriebe.</p>
+            <div class="price">990&nbsp;€<small> einmalig</small></div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> One-Page Website</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Mobil-optimiert &amp; schnell</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Kontaktformular</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Basis-SEO</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Online in 7 Tagen</li>
+            </ul>
+            <a href="#kontakt" class="btn btn-ghost">Auswählen</a>
+          </div>
+
+          <div class="plan featured reveal">
+            <span class="tag">Beliebteste Wahl</span>
+            <h3>Business</h3>
+            <p class="desc">Die rundum-sorglos Website für wachsende Unternehmen mit Anspruch.</p>
+            <div class="price">2.490&nbsp;€<small> einmalig</small></div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Bis zu 8 Unterseiten</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Individuelles Design</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Texterstellung inklusive</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Erweitertes SEO &amp; Blog</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> 3 Monate Support gratis</li>
+            </ul>
+            <a href="#kontakt" class="btn btn-primary">Projekt starten</a>
+          </div>
+
+          <div class="plan reveal">
+            <h3>Premium</h3>
+            <p class="desc">Maßgeschneiderte Lösung mit Shop, Buchung oder individuellen Funktionen.</p>
+            <div class="price">ab 4.900&nbsp;€</div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Unbegrenzte Seiten</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Onlineshop / Buchungssystem</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Individuelle Funktionen</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Schnittstellen &amp; CRM</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Dedizierter Projektmanager</li>
+            </ul>
+            <a href="#kontakt" class="btn btn-ghost">Angebot anfragen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STIMMEN ===== -->
+    <section id="stimmen" style="background: var(--bg-soft); border-block: 1px solid var(--border);">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Referenzen</span>
+          <h2>Das sagen unsere Kunden</h2>
+          <p>Über 120 erfolgreiche Projekte – und Kunden, die gerne wiederkommen.</p>
+        </div>
+        <div class="quotes">
+          <div class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>„Innerhalb von zwei Wochen hatten wir eine Website, die unsere Anfragen mehr als verdoppelt hat. Absolut professionell und unkompliziert."</p>
+            <div class="who"><div class="avatar">SK</div><div><div class="name">Sarah Kröger</div><div class="role">Inhaberin, Kröger Physiotherapie</div></div></div>
+          </div>
+          <div class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>„Endlich eine Agentur, die hält was sie verspricht. Festpreis, pünktlich online und das Design ist ein echter Hingucker geworden."</p>
+            <div class="who"><div class="avatar">MB</div><div><div class="name">Marco Bauer</div><div class="role">Geschäftsführer, Bauer Elektro</div></div></div>
+          </div>
+          <div class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>„Die Beratung war Gold wert. Man merkt, dass hier nicht nur Design, sondern auch ans Verkaufen gedacht wird. Klare Empfehlung!"</p>
+            <div class="who"><div class="avatar">LV</div><div><div class="name">Lena Voß</div><div class="role">Gründerin, Verde Naturkosmetik</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Häufige Fragen</span>
+          <h2>Gut zu wissen</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal" open>
+            <summary>Wie lange dauert es, bis meine Website online ist?
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+            <p>Je nach Paket geht Ihre Website in der Regel innerhalb von 7 bis 14 Tagen live – vorausgesetzt, die benötigten Inhalte liegen vor. Den genauen Zeitplan besprechen wir im Erstgespräch.</p>
+          </details>
+          <details class="reveal">
+            <summary>Was kostet die Pflege nach dem Launch?
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+            <p>Optional bieten wir ein Sorglos-Paket ab 29&nbsp;€/Monat: Hosting, Updates, Backups, Sicherheit und kleine Änderungen inklusive. Sie können es jederzeit dazubuchen oder kündigen.</p>
+          </details>
+          <details class="reveal">
+            <summary>Gehört mir die Website am Ende selbst?
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+            <p>Ja, zu 100&nbsp;%. Nach Bezahlung gehören Design, Code und alle Inhalte vollständig Ihnen. Es gibt keine Knebelverträge oder Abhängigkeiten.</p>
+          </details>
+          <details class="reveal">
+            <summary>Kann ich die Website später selbst bearbeiten?
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+            <p>Auf Wunsch bauen wir ein einfaches Redaktionssystem ein, mit dem Sie Texte und Bilder selbst ändern können. Eine kurze Einführung gehört selbstverständlich dazu.</p>
+          </details>
+          <details class="reveal">
+            <summary>Ist die Website DSGVO-konform?
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+            <p>Ja. Alle Websites werden datenschutzkonform umgesetzt – inklusive Cookie-Banner, Impressum, Datenschutzerklärung und datensparsamen Tracking-Lösungen.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KONTAKT / CTA ===== -->
+    <section id="kontakt">
+      <div class="wrap">
+        <div class="cta-box reveal">
+          <div class="cta-grid">
+            <div>
+              <span class="eyebrow">Kostenlos &amp; unverbindlich</span>
+              <h2>Lassen Sie uns über Ihr Projekt sprechen</h2>
+              <p>Erzählen Sie uns kurz von Ihrem Vorhaben. Wir melden uns innerhalb von 24&nbsp;Stunden mit einer ehrlichen Einschätzung und einem Festpreis-Vorschlag.</p>
+            </div>
+            <div>
+              <form id="leadForm" novalidate>
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" placeholder="Max Mustermann" required />
+                </div>
+                <div class="field">
+                  <label for="email">E-Mail</label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="max@unternehmen.de" required />
+                </div>
+                <div class="field">
+                  <label for="paket">Gewünschtes Paket</label>
+                  <select id="paket" name="paket">
+                    <option>Starter – 990 €</option>
+                    <option selected>Business – 2.490 €</option>
+                    <option>Premium – ab 4.900 €</option>
+                    <option>Bin mir noch unsicher</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="msg">Ihr Projekt</label>
+                  <textarea id="msg" name="msg" placeholder="Worum geht es? Was ist Ihr Ziel?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="justify-content:center;">Anfrage senden</button>
+                <p class="form-note">Mit dem Absenden stimmen Sie unserer Datenschutzerklärung zu. Keine Weitergabe an Dritte.</p>
+                <div class="form-success" id="formSuccess">✓ Danke! Ihre Anfrage ist eingegangen – wir melden uns innerhalb von 24 Stunden.</div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col" style="max-width:300px;">
+          <a href="#top" class="brand" style="margin-bottom:16px;"><span class="mark">A</span> Aurum&nbsp;Studio</a>
+          <p style="color:var(--muted); font-size:15px; margin:0;">Websites, die verkaufen. Wir gestalten und entwickeln digitale Auftritte, die Ihr Geschäft voranbringen.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Studio</h4>
+          <a href="#leistungen">Leistungen</a>
+          <a href="#ablauf">Ablauf</a>
+          <a href="#preise">Preise</a>
+          <a href="#stimmen">Referenzen</a>
+        </div>
+        <div class="foot-col">
+          <h4>Rechtliches</h4>
+          <a href="#">Impressum</a>
+          <a href="#">Datenschutz</a>
+          <a href="#">AGB</a>
+        </div>
+        <div class="foot-col">
+          <h4>Kontakt</h4>
+          <a href="mailto:hallo@aurum-studio.de">hallo@aurum-studio.de</a>
+          <a href="tel:+490000000000">+49 (0) 000 000 000</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Aurum Studio. Alle Rechte vorbehalten.</span>
+        <span>Mit ♥ gestaltet in Deutschland</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme: System-Einstellung respektieren + manueller Umschalter (gespeichert)
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    root.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Form handling (demo)
+    const form = document.getElementById('leadForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (!name) { form.name.focus(); return; }
+        form.email.focus(); return;
+      }
+      document.getElementById('formSuccess').style.display = 'block';
+      form.querySelector('button[type=submit]').textContent = 'Gesendet ✓';
+      form.querySelector('button[type=submit]').disabled = true;
+    });
+  </script>
+</body>
+</html>
